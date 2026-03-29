@@ -1,0 +1,61 @@
+:root {
+  --ink: #1a1a2e;
+  --ink2: #2d2d4e;
+  --gold: #c9a84c;
+  --gold-light: #f0d98a;
+  --cream: #faf8f3;
+  --cream2: #f2ede0;
+  --muted: #7a7a9a;
+  --border: rgba(26, 26, 46, 0.1);
+  --border-dark: rgba(250, 248, 243, 0.12);
+  --sage: #4a7c6f;
+  --r: 12px;
+  --r-lg: 20px;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--cream);
+  color: var(--ink);
+  min-height: 100vh;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { cursor: pointer; font-family: inherit; }
+input, textarea { font-family: inherit; }
+a { text-decoration: none; color: inherit; }
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(26,26,46,0.15); border-radius: 2px; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(14px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes bounce { 0%,60%,100%{transform:translateY(0)} 30%{transform:translateY(-6px)} }
+@keyframes spin { to { transform:rotate(360deg); } }
+
+.fade-up { animation: fadeUp 0.4s ease both; }
+.fade-in { animation: fadeIn 0.3s ease both; }
+
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:12px 28px; border-radius:50px; font-size:14px; font-weight:500; border:none; transition:all 0.2s; white-space:nowrap; }
+.btn-primary { background:var(--gold); color:var(--ink); }
+.btn-primary:hover { box-shadow:0 8px 24px rgba(201,168,76,0.35); transform:translateY(-1px); }
+.btn-dark { background:var(--ink); color:var(--cream); }
+.btn-dark:hover { background:var(--ink2); }
+.btn-ghost { background:transparent; color:var(--cream); border:1px solid var(--border-dark); }
+.btn-ghost:hover { border-color:rgba(250,248,243,0.3); }
+.btn-outline { background:transparent; color:var(--ink); border:1.5px solid var(--border); }
+.btn-outline:hover { border-color:var(--gold); background:#fffdf5; }
+
+.badge { display:inline-block; font-size:11px; letter-spacing:1.5px; text-transform:uppercase; padding:5px 14px; border-radius:20px; }
+.badge-gold { color:var(--gold); border:1px solid rgba(201,168,76,0.4); }
+.badge-sage { color:#5dcaa5; background:rgba(29,158,117,0.12); }
+
+.card { background:white; border:1px solid var(--border); border-radius:var(--r-lg); padding:28px 32px; }
+
+.section-label { font-size:11px; letter-spacing:2px; text-transform:uppercase; color:var(--gold); margin-bottom:14px; }
+
+.spinner { width:20px; height:20px; border:2px solid rgba(201,168,76,0.3); border-top-color:var(--gold); border-radius:50%; animation:spin 0.7s linear infinite; display:inline-block; }
